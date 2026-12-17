@@ -12,6 +12,13 @@ config = MemiConfig(
     ),
     title="memi pyrenees",
     subtitle="name the peaks, wildlife and lakes",
+    # Search and link previews (see memi_engine/seo.py): what Google shows
+    # for the home page and for each category's landing page.
+    description="Free picture quiz about the Pyrenees: name the peaks, lakes, valleys, passes, parks, wildlife and plants of France, Spain and Andorra.",
+    home_title="memi pyrenees — picture quiz: peaks, lakes and wildlife",
+    category_title="{category} picture quiz — {title}",
+    category_description="{category}: {count} cards to name from memory. {description}",
+    category_intro="{count} cards in this category. Look at each picture and try to name it before you reveal the answer.",
     wikipedia_lang="en",
     # Details panel beside the card on reveal: the Wikipedia intro and a map.
     layout="enriched",

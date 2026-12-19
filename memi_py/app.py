@@ -7,9 +7,10 @@ from memi_engine import MemiConfig, create_app
 import memi_py.providers  # noqa: F401  (import registers the providers)
 
 # The home card: "pick a category" with a map above it, as in the other
-# editions. static/map-pyrenees.jpg: Wikimedia Commons, "Pyrenees
-# topographic map-en.svg" by Eric Gaba (Sting), derivative by RedWolf,
-# CC BY-SA 3.0; cropped. Credited on the about page, as the licence asks.
+# editions. static/map-pyrenees.png: the range's high ground, traced from
+# Wikimedia Commons' "Pyrenees topographic map-en.svg" by Eric Gaba (Sting),
+# derivative by RedWolf, CC BY-SA 3.0, in one colour. Credited on the about
+# page, as the licence asks.
 HOME_CARD_HTML = """
 <style>
     #status.home { width: 100%; text-align: center; }
@@ -20,14 +21,14 @@ HOME_CARD_HTML = """
     var status = document.getElementById('status');
     if (status && status.textContent.trim() === 'pick a category') {
         status.classList.add('home');
-        status.insertAdjacentHTML('afterbegin', '<img class="home-map" src="/static/map-pyrenees.jpg" alt="The Pyrenees">');
+        status.insertAdjacentHTML('afterbegin', '<img class="home-map" src="/static/map-pyrenees.png" alt="The Pyrenees">');
     }
 })();
 </script>
 """
 
 config = MemiConfig(
-    done_html='<img class="home-map" src="/static/map-pyrenees.jpg" alt="The Pyrenees">',
+    done_html='<img class="home-map" src="/static/map-pyrenees.png" alt="The Pyrenees">',
     analytics_html=(
         '<script data-goatcounter="https://memi-py.goatcounter.com/count"'
         ' async src="//gc.zgo.at/count.js"></script>'
@@ -87,7 +88,7 @@ config = MemiConfig(
         <a href="https://commons.wikimedia.org/wiki/File:Pyrenees_topographic_map-en.svg">Pyrenees
         topographic map</a> by Eric Gaba (Sting) and RedWolf, Wikimedia Commons,
         <a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a>
-        (cropped).</p>
+        (its high ground, traced).</p>
     """,
 )
 

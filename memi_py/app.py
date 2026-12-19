@@ -1,15 +1,37 @@
 """memi pyrenees — practise your memory of the Pyrenees."""
 
+import os
+
 from memi_engine import MemiConfig, create_app
 
 import memi_py.providers  # noqa: F401  (import registers the providers)
 
+# The home card: "pick a category" with a map above it, as in the other
+# editions. static/map-pyrenees.jpg: Wikimedia Commons, "Pyrenees
+# topographic map-en.svg" by Eric Gaba (Sting), derivative by RedWolf,
+# CC BY-SA 3.0; cropped. Credited on the about page, as the licence asks.
+HOME_CARD_HTML = """
+<style>
+    #status.home { width: 100%; text-align: center; }
+    #status .home-map, #done-art .home-map { display: block; max-width: 80%; max-height: calc(min(500px, 90vw) * 0.6); margin: 0 auto 1.5rem; }
+</style>
+<script>
+(function () {
+    var status = document.getElementById('status');
+    if (status && status.textContent.trim() === 'pick a category') {
+        status.classList.add('home');
+        status.insertAdjacentHTML('afterbegin', '<img class="home-map" src="/static/map-pyrenees.jpg" alt="The Pyrenees">');
+    }
+})();
+</script>
+"""
+
 config = MemiConfig(
-    default_category="landscapes:peaks",
+    done_html='<img class="home-map" src="/static/map-pyrenees.jpg" alt="The Pyrenees">',
     analytics_html=(
         '<script data-goatcounter="https://memi-py.goatcounter.com/count"'
         ' async src="//gc.zgo.at/count.js"></script>'
-    ),
+    ) + HOME_CARD_HTML,
     title="memi pyrenees",
     subtitle="name the peaks, wildlife and lakes",
     # Search and link previews (see memi_engine/seo.py): what Google shows
@@ -60,10 +82,17 @@ config = MemiConfig(
         more durable memory than re-exposure alone, and because each prompt is a
         picture it also leans on the <em>picture superiority effect</em>. Short,
         frequent sessions beat long ones.</p>
+
+        <p>Map on the home page:
+        <a href="https://commons.wikimedia.org/wiki/File:Pyrenees_topographic_map-en.svg">Pyrenees
+        topographic map</a> by Eric Gaba (Sting) and RedWolf, Wikimedia Commons,
+        <a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a>
+        (cropped).</p>
     """,
 )
 
-app = create_app(config)
+instance_static = os.path.join(os.path.dirname(__file__), "..", "static")
+app = create_app(config, instance_static=instance_static)
 
 if __name__ == "__main__":
     app.run(debug=True, port=8090)

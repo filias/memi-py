@@ -303,10 +303,10 @@ class Passes(WikiImages, CategoryProvider):
 
 
 # --------------------------------------------------------------------------- #
-# Parks — an "all" overview of the 7 parks, plus the notable landmarks inside  #
-# the parks that have enough Wikipedia-imaged features to guess between.       #
+# Parks — "the parks": the 7 parks themselves, plus the notable landmarks     #
+# inside the parks that have enough Wikipedia-imaged features to guess between. #
 # (Alt Pirineu and Cadí-Moixeró lack enough distinct imaged landmarks, so they #
-# appear only in the overview, without their own landmark menu.)               #
+# appear only in "the parks", without their own landmark menu.)               #
 # --------------------------------------------------------------------------- #
 
 PARKS_ALL = [
@@ -321,7 +321,7 @@ PARKS_ALL = [
 
 
 class AllParks(WikiImages, CategoryProvider):
-    key = "parks:all"
+    key = "parks:the parks"
     override_name = True
     map_zoom = 10
     map_bounds = PYRENEES_BOUNDS

@@ -18,7 +18,7 @@ def test_expected_category_keys():
         "life:animals",
         "life:plants",
         "life:butterflies",
-        "parks:all",
+        "parks:the parks",
         "parks:Ordesa y Monte Perdido",
         "parks:Aigüestortes",
         "parks:Pyrénées",

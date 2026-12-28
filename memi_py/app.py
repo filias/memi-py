@@ -5,6 +5,7 @@ import os
 from memi_engine import MemiConfig, create_app
 
 import memi_py.providers  # noqa: F401  (import registers the providers)
+from memi_py.descriptions import DESCRIPTIONS
 
 # The home card: "pick a category" with a map above it, as in the other
 # editions. static/map-pyrenees.png: the range's high ground, traced from
@@ -42,6 +43,7 @@ config = MemiConfig(
     category_title="{category} picture quiz — {title}",
     category_description="{category}: {count} cards to name from memory. {description}",
     category_intro="{count} cards in this category. Look at each picture and try to name it before you reveal the answer.",
+    category_descriptions=DESCRIPTIONS,
     wikipedia_lang="en",
     # Details panel beside the card on reveal: the Wikipedia intro and a map.
     layout="enriched",
